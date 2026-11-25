@@ -18,6 +18,11 @@ class Tests
 		runner.addCase(new PixelSnappingTest());
 		runner.addCase(new ShapeTest());
 		runner.addCase(new SpriteTest());
+		runner.onTestStart.add(function(handler)
+		{
+			Sys.println("START " + Type.getClassName(Type.getClass(handler.fixture.target)) + "." + handler.fixture.method);
+			Sys.stdout().flush();
+		});
 		Report.create(runner);
 		runner.run();
 	}
